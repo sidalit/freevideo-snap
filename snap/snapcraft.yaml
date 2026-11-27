@@ -16,7 +16,7 @@ description: |
 license: Apache-2.0
 grade: stable
 confinement: strict
-website: https://www.flashml.ai/
+website: https://freevideo-community.pages.dev/
 source-code:
   - https://github.com/FlashML-org/FreeVideo
   - https://github.com/sidalit/freevideo-snap
