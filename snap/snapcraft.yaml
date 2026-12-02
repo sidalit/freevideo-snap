@@ -49,6 +49,9 @@ parts:
     override-pull: |
       craftctl default
       patch -p1 < "$CRAFT_PROJECT_DIR/snap/patches/snap.patch"
+      sed -i "s/can_shortcut=bool(self.controller.selection/can_shortcut=not os.environ.get('SNAP') and bool(self.controller.selection/" \
+        freevideo_engine/launcher_session.py
+      grep -q "can_shortcut=not os.environ.get('SNAP') and" freevideo_engine/launcher_session.py
     override-build: |
       mkdir -p "$CRAFT_PART_INSTALL/opt/freevideo"
       cp -a freevideo_engine web constraints example_workflows scripts \

@@ -37,14 +37,3 @@
      if disable:
          disable_unit(out=out)
          return 0
---- a/freevideo_engine/launcher_session.py
-+++ b/freevideo_engine/launcher_session.py
-@@ -2439,7 +2439,7 @@
-             archives_dialog=archive_dialog, archives_busy=self.archives_busy, can_delete_archives=archives_idle,
-             archives_toast=(self.t('Freed %s', '已释放 %s') % self.archive_size(self.archives_freed)
-                             if self.archives_freed and time.monotonic() < self.archives_toast_until else ''),
--            can_shortcut=bool(self.controller.selection and self.controller.selection.get('ready')),
-+            can_shortcut=not os.environ.get('SNAP') and bool(self.controller.selection and self.controller.selection.get('ready')),
-             update=update, engine_update_available=bool(row.get('engine_update_available')),
-             settings_path=str(self.store.primary),
-             review_id=row.get('plan', {}).get('plan_id', ''),
