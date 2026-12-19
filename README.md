@@ -4,7 +4,7 @@
 
 # FreeVideo
 
-**Create AI videos with a desktop launcher and ComfyUI workspace**
+**Create AI videos with a desktop launcher and browser workspace**
 
 [![freevideo](https://snapcraft.io/freevideo/badge.svg)](https://snapcraft.io/freevideo)
 [![Base: core24](https://img.shields.io/badge/Base-core24-2C8C3C?logo=canonical&logoColor=white)](https://snapcraft.io/core24)
@@ -14,7 +14,7 @@
 
 [Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
-Unofficial snap packaging for [FreeVideo](https://github.com/FlashML-org/FreeVideo), a local AI video and audio generator with a ComfyUI workspace and timeline editor.
+Unofficial snap packaging for [FreeVideo](https://github.com/FlashML-org/FreeVideo), a local AI video and audio generator with a browser workspace and timeline editor.
 
 </div>
 
@@ -29,7 +29,7 @@ sudo snap install freevideo
 freevideo
 ```
 
-Choose a new installation folder and select **Install & launch**. The desktop launcher downloads a compatible ComfyUI runtime and models, then opens the FreeVideo workspace in your browser. It starts the local server when needed; no separate ComfyUI snap is required.
+Choose an installation folder and follow the setup prompts. The desktop launcher downloads the FreeVideo runtime and opens the workspace in your browser. You can download models from the launcher.
 
 Local generation requires an NVIDIA Ampere GPU or newer (RTX 30 series or newer), driver 580 or newer, at least 8 GB VRAM and 16 GB RAM. The launcher shows the required disk space before installation.
 
@@ -37,7 +37,7 @@ Local generation requires an NVIDIA Ampere GPU or newer (RTX 30 series or newer)
 
 Use the desktop settings to select model folders, download sources and optional LAN access. The default installation, models and caches are kept under `~/snap/freevideo/common` and survive snap refreshes. Downloads can be several gigabytes; the snap initially contains only the launcher and application source.
 
-Snap refreshes update the launcher and bundled FreeVideo source. The application manages its downloaded ComfyUI, Python/CUDA dependencies and models separately; their updates or repairs may require additional downloads.
+Snap refreshes update the launcher and bundled FreeVideo source. The application manages its downloaded runtime and models separately.
 
 | Feature | Command |
 | --- | --- |
@@ -46,7 +46,6 @@ Snap refreshes update the launcher and bundled FreeVideo source. The application
 ## Limitations
 
 - Linux amd64 and NVIDIA GPUs only; no CPU-only generation.
-- Existing ComfyUI installations in other snaps cannot be modified. Use the launcher's own installation.
 - Files outside your home directory and connected removable media are unavailable. Host coding-agent installation and user systemd service setup are not provided.
 
 ## Build

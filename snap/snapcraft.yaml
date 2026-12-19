@@ -1,13 +1,13 @@
 name: freevideo
 base: core24
-version: '0.6.29'
+version: '0.7.1'
 title: FreeVideo
 icon: snap/gui/freevideo.png
-summary: Create AI videos with a desktop launcher and ComfyUI workspace
+summary: Create AI videos with a desktop launcher and browser workspace
 description: |
   FreeVideo generates video and audio with a local NVIDIA GPU. Its desktop
-  launcher installs a compatible ComfyUI environment and opens the FreeVideo
-  workspace in your browser, with a timeline editor and model management.
+  launcher installs the FreeVideo runtime and opens the workspace in your
+  browser, with a timeline editor and model management.
 
   Launch FreeVideo from the application menu, choose an installation folder,
   and select Install & launch. CUDA dependencies and models download on demand
@@ -55,8 +55,8 @@ parts:
       grep -q "can_shortcut=not os.environ.get('SNAP') and" freevideo_engine/launcher_session.py
     override-build: |
       mkdir -p "$CRAFT_PART_INSTALL/opt/freevideo"
-      cp -a freevideo_engine web constraints example_workflows scripts \
-        pyproject.toml README.md MANIFEST.in __init__.py \
+      cp -a freevideo_engine web constraints scripts \
+        pyproject.toml README.md MANIFEST.in \
         freevideo freevideo.ps1 freevideo.cmd setup.sh setup.ps1 setup.cmd \
         test.sh test.ps1 test.cmd freevideo_source_bootstrap.py \
         freevideo_ed25519.py freevideo_update_keys.py \
