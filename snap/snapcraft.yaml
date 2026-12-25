@@ -9,10 +9,20 @@ description: |
   launcher installs the FreeVideo runtime and opens the workspace in your
   browser, with a timeline editor and model management.
 
-  Launch FreeVideo from the application menu, choose an installation folder,
-  and select Install & launch. CUDA dependencies and models download on demand
-  into the snap's user data. An NVIDIA Ampere GPU or newer, driver 580 or newer,
-  at least 8 GB VRAM and 16 GB RAM are required for local generation.
+  **Requirements**
+
+  Local generation needs an NVIDIA GPU (RTX 30 series or newer) with driver
+  580 or newer and at least 8 GB of VRAM, and 16 GB of RAM.
+
+  **Getting started**
+
+  Open FreeVideo from your application menu, choose an installation folder and
+  select Install & launch. The runtime and models are downloaded when you need
+  them.
+
+  **Access**
+
+  FreeVideo can use folders in your home directory.
 license: Apache-2.0
 grade: stable
 confinement: strict
